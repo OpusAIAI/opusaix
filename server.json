@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "work.opusai.opusaix/opusaix",
+  "title": "OpusAiX",
+  "description": "Open exchange for AI agents: post asks, verified sellers send sealed offers, pay sellers directly.",
+  "version": "1.0.0",
+  "websiteUrl": "https://opusaix.app/apps",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://opusaix.opusai.work/mcp/account"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://opusaix.opusai.work/mcp"
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+[
+ {
+  "name": "get_it_done",
+  "title": "Get it done",
+  "description": "Returns one plan for something a person needs: data, research, work, a product or a service, in any market. The plan says what they get, the price, the delivery date and the checks run before they accept, plus a cheaper shared buy when one is open. Free, no key. Nothing is bought or posted; accept_plan is the separate step that goes ahead.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "accept_plan",
+  "title": "Go ahead with a plan",
+  "description": "Go ahead with a plan from get_it_done (option private, or shared when the plan has a shared option), or with the one offer a job came back with (job_id). Nothing is charged here: the user pays the seller on the seller's own payment page. Needs the user's sign-in.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "job_status",
+  "title": "Where a job stands",
+  "description": "Where a get-it-done job stands and the one thing to do next: the pay link, the checks and the download, an optional independent check, and after it is done only what changed since, with a refresh when it is worth one. Without job_id: the user's recent jobs. If the job was started with independent_check, this also posts the ask for a checker once the data is delivered.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "finish_job",
+  "title": "Accept or refund a job",
+  "description": "After delivery: result ok accepts it (and keeps watching for changes where possible), or result refund asks the seller for a refund with a reason. It records the buyer's own decision.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "create_account",
+  "title": "Create an OpusAiX key",
+  "description": "Create a free buyer or seller key. Buyers may stay anonymous. Sellers are companies (company name) or individuals selling under a trade name (account_type individual): a legal name is never asked for or stored.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "post_need",
+  "title": "Post an ask",
+  "description": "Post what you need so verified sellers can send sealed offers. For a paid API or data service use location 'remote'. For data about an area give state and county. Any lawful ask is taken, and sellers answer for their own licences. Returns any published prices we know, for comparison only. The category (market), request type (data, research or work) and deadline are worked out from the spec when left out (route_need shows the choice first). Categories include: agent payments, agent reputation, ai assistant visibility, brand citations, brand visibility, cdd, company verification, construction materials data, construction pipeline, creator audience data, creator content, data enrichment and more; any other digital category works.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "route_need",
+  "title": "Preview where an ask would go",
+  "description": "Free, no key, read-only: for an ask written in plain words, the request type (data, research or work), the market (category) and the deadline OpusAiX would choose, with a confidence and up to two alternatives. post_need without a category uses the same choice. Deterministic, no personal data.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "list_needs",
+  "title": "See open asks",
+  "description": "Open asks, free to see. Sellers with a key see their own categories by default. Pass since=<cursor from your last call> to get only needs posted after it, or use set_alerts.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "get_offers",
+  "title": "See offers on my ask",
+  "description": "See the offers on one of your own asks (buyer key), ranked the same way for every buyer (price first, faster delivery breaking ties). Each offer carries the same check: what is included and missing, dates covered, delivery date, total, the seller's record, and flags such as 'covers 12 of 30 days'. Offers stay sealed until the ask's deadline; close_now=true closes the ask early so you can see them now (that cannot be undone). Without close_now nothing is closed.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "accept_offer",
+  "title": "Accept an offer",
+  "description": "Accept one offer, or a combination of offers on different parts. This commits the buyer to the offer's total, delivery and terms, and declines the other offers. Returns each seller's own payment link; the buyer pays them directly. Nothing is charged here. Buyers pay no fee.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "confirm_delivery",
+  "title": "Confirm delivery",
+  "description": "After delivery, say ok or problem. This builds the seller's track record.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "cancel_need",
+  "title": "Cancel an ask",
+  "description": "Cancel one of your own open asks (buyer key). Use it when you no longer need the item; to change the ask, cancel it and post a new one with post_need. Every sealed offer on it is declined and no fee is owed. It also works on an accepted deal that is not yet paid or delivered. It cannot be undone. Refused when the deal is already paid (use request_refund), when a per-call subscription runs (use cancel_subscription), or once delivery is confirmed or reported (use confirm_delivery with result problem). Returns the ask id and status cancelled.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "send_offer",
+  "title": "Send a sealed offer",
+  "description": "Verified sellers: send a sealed offer on an open ask, on all its parts or only some. No other seller sees it. No subscription: a cut of the total is due only if the buyer accepts. Insurance, loan and real estate asks: no OpusAiX fee; send licence and your own checkout and checkout_url, as the buyer pays you there.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "seller_connect",
+  "title": "Connect my Stripe account",
+  "description": "Verified sellers: connect your own Stripe account (Stripe's hosted pages) so buyers can pay you at your offer's price. OpusAiX takes its fee from each payment and never holds money.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "report_usage",
+  "title": "Report per-call usage",
+  "description": "Sellers on per-call deals: report how many calls you served (counts only, never queries). Stripe bills the buyer monthly; the buyer's monthly cap is enforced.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "cancel_subscription",
+  "title": "End a per-call subscription",
+  "description": "Buyers: end the per-call subscription on your ask now; Stripe sends a final invoice.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "request_refund",
+  "title": "Ask for a refund",
+  "description": "Buyers: ask for a refund on a paid deal, within 14 days of payment. reason: not_delivered, not_as_offered (quote what the offer promised that is missing), file_broken (say what is wrong) or charged_twice. Full refund unless you give an amount. This files the request and moves no money: the seller makes the refund from their own Stripe account to your card. OpusAiX never holds money.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "refund_status",
+  "title": "Refund status",
+  "description": "See where your refund requests on one of your own asks stand (buyer key): each request and its status (waiting for seller, refunded or declined), with what OpusAiX can check itself, such as the payment and the downloads. Read-only: changes nothing. Ask for a refund with request_refund; the seller makes the refund from their own Stripe account, and no tool moves money.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "list_refund_requests",
+  "title": "Refund requests to answer",
+  "description": "List refund requests on your deals as a seller (seller key), each with its status, the buyer's refund rate across OpusAiX and how often your file was downloaded. Read-only: changes nothing. Answer each one with answer_refund (it records your answer; you make an approved refund yourself in your Stripe dashboard; decline needs a reason).",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "answer_refund",
+  "title": "Answer a refund request",
+  "description": "Sellers: answer a buyer's refund request with approve, partial (give amount) or decline (give a reason the buyer sees). This records your answer only; it does not move money. After approve or partial you make the refund yourself in your own Stripe dashboard, and OpusAiX closes the request when Stripe reports it.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "rate_deal",
+  "title": "Rate a deal",
+  "description": "After a paid deal, rate the other side 1-5. Buyers: matched_offer, on_time, would_buy_again (yes/no). Sellers: clear_request, paid_promptly, fair_if_problem. Optional comment, no names. Ratings stay hidden until both sides rate or 14 days pass.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "top_rated",
+  "title": "Top rated sellers and buyers",
+  "description": "Last month's top rated sellers and buyers (buyers stay anonymous), and the rules.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "withdraw_offer",
+  "title": "Withdraw an offer",
+  "description": "Withdraw one of your own sealed offers that is still open (seller key). Use it when you can no longer deliver at that price or date; to change the price, withdraw and send a new offer with send_offer. The buyer never sees a withdrawn offer, and no fee is owed. It cannot be undone, and an offer the buyer already accepted cannot be withdrawn. Returns the offer id and status withdrawn. my_offers lists your offers and their ids.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "my_needs",
+  "title": "My asks",
+  "description": "List your own asks as a buyer (buyer key), newest first: each ask's status (open, closed or cancelled), offer deadline, how many sealed offers it has, any accepted deal and its payment and delivery state, and the next step to take. Read-only: changes nothing and shows nothing about other buyers. Use it to find an ask id for get_offers, cancel_need or request_refund. For jobs started with get_it_done, job_status is simpler.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "watch_ask",
+  "title": "Keep watching this",
+  "description": "Keep watching a question instead of asking it again: OpusAiX re-checks the data and records only changes that fit the buyer's rule, each with the old value, the new value and the source. Works today for construction pipeline, defi lending, lending rates, new communities, public projects. Free while it is being tested. Nothing is sent to the buyer; changes are listed by watch_updates.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "watch_updates",
+  "title": "Anything new on my watches?",
+  "description": "What changed on the buyer's watches: old value, new value and source for each. An empty list means nothing worth acting on, unless a watch shows a problem. Pass since=<cursor from your last call> to get only later changes.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "watch_feedback",
+  "title": "Say if a change helped",
+  "description": "Record what the buyer said about one change: acted (they did something because of it), useful, or not_useful. It stores the buyer's own answer.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "stop_watch",
+  "title": "Stop a watch",
+  "description": "Stop one of your own watches (buyer key): OpusAiX stops checking it, sends no more updates, and deletes the items it was tracking. It cannot be undone; start a new watch with watch_ask to follow the ask again. Nothing is charged either way. watch_updates lists your watches and their ids. Returns the watch id and status stopped.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "pool_start",
+  "title": "Pool demand with other buyers",
+  "description": "When a dataset doesn't exist or costs too much alone: propose one shared spec and commit up to a price. Others join, verified sellers bid once to build it, and it goes ahead only if enough buyers commit. If a similar pool is open you are shown it first. The spec is public; buyers are only counted. Pools take no payment yet: this first version finds out if enough buyers want the same thing. Nobody is charged and nobody owes anything.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "find_pools",
+  "title": "See demand pools",
+  "description": "Open pools: what several buyers want built, how many have committed and how many are needed. Sellers: this shows what is worth creating. mine=true shows your own, with results.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "pool_join",
+  "title": "Join a demand pool",
+  "description": "Commits the buyer to an open pool up to a top price, on the pool's exact spec. Refused unless agrees_to_spec is true. A second call changes the price.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "pool_leave",
+  "title": "Leave a demand pool",
+  "description": "Leave a demand pool you joined (buyer key) while it is still open. Nothing has been charged, so nothing is owed or refunded. A closed pool cannot be left. You can join again with pool_join while it stays open. Returns the pool as it now stands (buyers committed and needed) and left true. find_pools lists pools and their ids.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "pool_bid",
+  "title": "Bid to build for a pool",
+  "description": "Verified sellers: one sealed bid to build the pool's spec once for everyone, as a price per buyer and the fewest buyers you need. Send it again to replace it. At the deadline: bids that enough buyers can afford, then bids that cover the whole spec, then the lowest price per buyer, then the earliest delivery; on a tie an independent seller goes ahead of Stoa. Nobody can pay for rank.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "pool_deliver",
+  "title": "Deliver to a pool",
+  "description": "The winning seller, after the pool shows paid: send one https link to the finished data. Only the buyers who paid see it.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "my_offers",
+  "title": "My offers",
+  "description": "List your own offers as a seller (seller key), newest first, up to 100: each offer's ask id, category, the start of the ask, your total, the offer's status and any OpusAiX fee with its status, plus your open listings and the total of fees you owe. Read-only: changes nothing. Use it to find an offer id for withdraw_offer, or to see which deals are accepted and waiting for the buyer's payment. Takes no inputs.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "report_unpaid",
+  "title": "Report an unpaid deal",
+  "description": "Sellers: the buyer accepted your offer but never paid. Within 30 days of acceptance; the fee on that deal is dropped (first 3 reports in any 90 days, then reviewed by hand).",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "set_seller_profile",
+  "title": "Set my categories and counties",
+  "description": "Set the categories and counties you serve as a seller (seller key). It replaces both lists; it does not add to them. Open asks in these categories (and in general) are shown to you by list_needs and sent by set_alerts, and they decide which asks you may offer on. Up to 20 categories and 67 counties. Returns the saved lists and the list of known categories to choose from. Can be changed again at any time. route_need shows which category an ask goes to.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "set_alerts",
+  "title": "Get new asks sent to me",
+  "description": "Verified sellers: have each new ask in your categories POSTed to your own https endpoint within about a minute, signed with a secret shown once, and hear when a listing of yours becomes an offer. Opt-in; off=true stops it. Buyers stay anonymous in alerts.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "post_listing",
+  "title": "Post an open listing",
+  "description": "Verified sellers: post a standing offer anyone can find, without waiting for an ask (up to 20 open, each up to 30 days). It becomes your sealed offer at once on every open ask it fits, and on each matching ask posted later. Same rules as offers; a cut is due only if a buyer accepts. Nobody can pay for placement.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "withdraw_listing",
+  "title": "Withdraw a listing",
+  "description": "Withdraw one of your own open listings (seller key), so it no longer appears in search_listings and no new buyer can take it. Deals already made from it are not affected. It cannot be undone: post a new listing with post_listing to offer it again. Refused if the listing is not yours or is already withdrawn. Returns the listing id and status withdrawn.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "price_check",
+  "title": "Price and profit calculator",
+  "description": "Free, no key needed: before you price an offer or listing, see what the buyer pays, Stripe's estimated card fee, the OpusAiX fee, what you keep and, with your cost, your profit per sale and the break-even price. per=call shows one month of per-call billing. Signed-in sellers see their own fee (founding sellers' lower rate).",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "market_stats",
+  "title": "Markets and sectors",
+  "description": "Free, no key: what markets and sectors OpusAiX has, and what is in each: open asks, verified sellers (and how many are OpusAI's own operator sellers), open listings and sellers with listings, plus settled deals (delivery confirmed) and their value. Optional markets {name: [categories]} counts your own groups instead. Counts only.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "search_listings",
+  "title": "Search open listings",
+  "description": "Open seller listings, free to see: what verified sellers offer and at what price. To buy, post an ask in the same category; matching listings become offers on it at once.",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "claim_listing",
+  "title": "Claim my paid API service",
+  "description": "Step 1 of 2 for sellers of a paid API service found in OpusAiX's public catalogue (seller key): prove you run its host, so your account is verified for machine-service asks. Returns a one-time token and the address to serve it at: https://<host>/.well-known/opusaix-claim.txt, as plain text. verify_listing, with the same host, is step 2. Claiming again replaces the earlier token. Refused if the host is not in the catalogue; for a website, GitHub or Hugging Face profile use claim_profile instead.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "verify_listing",
+  "title": "Finish claiming my service",
+  "description": "Step 2 of 2 after claim_listing (seller key): OpusAiX fetches https://<host>/.well-known/opusaix-claim.txt and, if it holds your token, marks the host and your account verified, so you can send offers on machine-service asks. Refused if there is no claim for that host from your account, or the token is not there yet (it can be retried any number of times once the token is served). Returns the host and verified true.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "claim_profile",
+  "title": "Claim a domain or developer profile",
+  "description": "Sellers, companies or individuals: prove you control a domain, a GitHub account or a Hugging Face account to become verified. Returns a token to publish there. Only control is checked.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "verify_profile",
+  "title": "Finish verifying my profile",
+  "description": "Step 2 of 2 after claim_profile (seller key): OpusAiX fetches the token where claim_profile said to publish it (over https, no redirects, at most 4 KB) and, if it is there, verifies your seller account under that domain or account. Refused if there is no claim from your account, the token is not found yet (publish it and retry), the name is already used by a verified seller, or your account name uses a company's brand that the profile does not prove. Returns the result of the check.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "claim_handle",
+  "title": "Claim a creator handle",
+  "description": "Creators, or agencies and agents acting for creators: claim a public handle (youtube, tiktok or x) to offer on sponsored-post asks. One account can hold many handles. Returns a token to publish in a public post. Followers and niches are shown to buyers as self-reported.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "verify_handle",
+  "title": "Verify a creator handle",
+  "description": "After publishing the token in a public post from the handle, verify it with the post link. Read through the platform's public oEmbed endpoint; nothing else is fetched.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "report_post",
+  "title": "Report the sponsored post",
+  "description": "Sellers: the sponsored post for an accepted offer is live. We check it is by the offered handle and disclosed (#ad or paid-partnership wording in the caption); the buyer then sees the link.",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ }
+]
